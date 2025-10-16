@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | IRP Retirement Planner</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+    
+    <main class="portfolio-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>내 포트폴리오</h1>
+                <button class="btn btn-primary" onclick="showCreatePortfolioModal()">
+                    + 새 포트폴리오
+                </button>
+            </div>
+            
+            <div id="portfoliosList" class="portfolios-list">
+                <div class="loading">로딩 중...</div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Create Portfolio Modal -->
+    <div id="createPortfolioModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>새 포트폴리오 만들기</h2>
+                <button class="modal-close" onclick="hideCreatePortfolioModal()">&times;</button>
+            </div>
+            <form id="createPortfolioForm">
+                <div class="form-group">
+                    <label for="portfolioName">포트폴리오 이름</label>
+                    <input type="text" id="portfolioName" name="portfolioName" required 
+                           placeholder="예: 은퇴 자금">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="hideCreatePortfolioModal()">
+                        취소
+                    </button>
+                    <button type="submit" class="btn btn-primary">생성</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <%- include('../partials/footer') %>
+    
+    <script>
+        const API_URL = '<%= apiUrl %>';
+    </script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/portfolio.js"></script>
+</body>
+</html>

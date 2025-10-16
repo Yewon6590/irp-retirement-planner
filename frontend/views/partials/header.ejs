@@ -1,0 +1,29 @@
+<header class="header">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">💰</span>
+                <span class="logo-text">IRP Planner</span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="/">홈</a></li>
+                <li><a href="/irp-plans">IRP 플랜</a></li>
+                <li><a href="/simulator">시뮬레이터</a></li>
+                <li class="auth-only"><a href="/dashboard">대시보드</a></li>
+                <li class="auth-only"><a href="/portfolio">포트폴리오</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <div class="guest-only">
+                    <a href="/login" class="btn btn-outline">로그인</a>
+                    <a href="/register" class="btn btn-primary">회원가입</a>
+                </div>
+                <div class="auth-only" style="display: none;">
+                    <span class="user-email" id="userEmail"></span>
+                    <button class="btn btn-outline" onclick="handleLogout()">로그아웃</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>

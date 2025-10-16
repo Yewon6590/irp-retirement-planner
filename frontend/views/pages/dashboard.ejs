@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | IRP Retirement Planner</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <%- include('../partials/header') %>
+    
+    <main class="dashboard">
+        <div class="container">
+            <h1>대시보드</h1>
+            
+            <div class="dashboard-grid">
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <div class="summary-icon">💰</div>
+                        <div class="summary-content">
+                            <h3>총 자산</h3>
+                            <p class="summary-value" id="totalAssets">₩0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon">📊</div>
+                        <div class="summary-content">
+                            <h3>포트폴리오</h3>
+                            <p class="summary-value" id="portfolioCount">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card">
+                        <div class="summary-icon">🎯</div>
+                        <div class="summary-content">
+                            <h3>은퇴까지</h3>
+                            <p class="summary-value" id="yearsToRetirement">-</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Asset Allocation Chart -->
+                <div class="dashboard-card">
+                    <h2>자산 배분</h2>
+                    <canvas id="assetAllocationChart"></canvas>
+                </div>
+                
+                <!-- Recent Activity -->
+                <div class="dashboard-card">
+                    <h2>최근 활동</h2>
+                    <div id="recentActivity">
+                        <p class="empty-state">최근 활동이 없습니다</p>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="dashboard-card">
+                    <h2>빠른 실행</h2>
+                    <div class="quick-actions">
+                        <a href="/portfolio" class="action-btn">
+                            <span>📁</span>
+                            <span>포트폴리오 관리</span>
+                        </a>
+                        <a href="/irp-plans" class="action-btn">
+                            <span>🔍</span>
+                            <span>IRP 플랜 찾기</span>
+                        </a>
+                        <a href="/simulator" class="action-btn">
+                            <span>💡</span>
+                            <span>시뮬레이션</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <%- include('../partials/footer') %>
+    
+    <script>
+        const API_URL = '<%= apiUrl %>';
+    </script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

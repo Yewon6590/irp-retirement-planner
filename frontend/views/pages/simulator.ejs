@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | IRP Retirement Planner</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <%- include('../partials/header') %>
+    
+    <main class="simulator-page">
+        <div class="container">
+            <h1>은퇴 시뮬레이터</h1>
+            <p class="page-subtitle">다양한 시나리오로 은퇴 후 생활을 미리 계획해보세요</p>
+            
+            <div class="simulator-container">
+                <div class="simulator-form-card">
+                    <h2>시뮬레이션 입력</h2>
+                    <form id="simulatorForm">
+                        <div class="form-group">
+                            <label for="currentAge">현재 나이</label>
+                            <input type="number" id="currentAge" name="currentAge" required min="20" max="100" value="35">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="retirementAge">은퇴 희망 나이</label>
+                            <input type="number" id="retirementAge" name="retirementAge" required min="40" max="100" value="65">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="currentSavings">현재 저축액 (원)</label>
+                            <input type="number" id="currentSavings" name="currentSavings" required min="0" value="10000000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="monthlyContribution">월 납입액 (원)</label>
+                            <input type="number" id="monthlyContribution" name="monthlyContribution" required min="0" value="500000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="expectedReturn">예상 수익률 (%)</label>
+                            <input type="number" id="expectedReturn" name="expectedReturn" required min="0" max="20" step="0.1" value="5.0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="desiredMonthlyIncome">희망 월 소득 (원)</label>
+                            <input type="number" id="desiredMonthlyIncome" name="desiredMonthlyIncome" min="0" value="3000000">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">시뮬레이션 실행</button>
+                    </form>
+                </div>
+                
+                <div class="simulator-results" id="simulatorResults" style="display: none;">
+                    <h2>시뮬레이션 결과</h2>
+                    
+                    <div class="result-summary">
+                        <div class="result-card">
+                            <h3>예상 은퇴 자산</h3>
+                            <p class="result-value" id="totalRetirementValue">₩0</p>
+                        </div>
+                        
+                        <div class="result-card">
+                            <h3>월 인출 가능액</h3>
+                            <p class="result-value" id="monthlyWithdrawal">₩0</p>
+                        </div>
+                        
+                        <div class="result-card">
+                            <h3>목표 달성 여부</h3>
+                            <p class="result-value" id="goalStatus">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <canvas id="retirementChart"></canvas>
+                    </div>
+                    
+                    <div id="shortfallMessage" class="alert alert-warning" style="display: none;">
+                        <strong>부족액:</strong> <span id="shortfallAmount"></span>
+                        <p>월 납입액을 늘리거나 은퇴 시기를 조정해보세요.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <%- include('../partials/footer') %>
+    
+    <script>
+        const API_URL = '<%= apiUrl %>';
+    </script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/simulator.js"></script>
+</body>
+</html>

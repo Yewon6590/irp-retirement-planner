@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | IRP Retirement Planner</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+    
+    <main class="irp-plans-page">
+        <div class="container">
+            <h1>IRP 플랜 비교</h1>
+            <p class="page-subtitle">다양한 금융기관의 IRP 상품을 비교하고 최적의 플랜을 찾아보세요</p>
+            
+            <!-- Filters -->
+            <div class="filters-card">
+                <h3>필터</h3>
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="riskLevel">위험 수준</label>
+                        <select id="riskLevel">
+                            <option value="">전체</option>
+                            <option value="low">낮음</option>
+                            <option value="medium">중간</option>
+                            <option value="high">높음</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="providerName">금융기관</label>
+                        <input type="text" id="providerName" placeholder="예: 삼성증권">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="maxFee">최대 수수료 (%)</label>
+                        <input type="number" id="maxFee" step="0.01" placeholder="예: 0.5">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <button class="btn btn-primary" onclick="applyFilters()">검색</button>
+                        <button class="btn btn-outline" onclick="resetFilters()">초기화</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Plans List -->
+            <div id="plansList" class="plans-list">
+                <div class="loading">로딩 중...</div>
+            </div>
+        </div>
+    </main>
+    
+    <%- include('../partials/footer') %>
+    
+    <script>
+        const API_URL = '<%= apiUrl %>';
+    </script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/irp-plans.js"></script>
+</body>
+</html>
